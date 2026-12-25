@@ -7,6 +7,7 @@ use Carp qw(croak);
 use Exporter qw(import);
 use PDL::Core ();
 use PDL::Lite ();
+use PDL::Transform ();
 use PDL::Ufunc ();
 
 our $VERSION   = '0.016';
@@ -16,6 +17,10 @@ our @EXPORT_OK = qw(
     minmax_scale
     l2_normalize
     one_hot_encode
+    t_standardize
+    t_minmax
+    t_l2norm
+    t_onehot
 );
 
 sub train_test_split {
@@ -94,6 +99,67 @@ sub one_hot_encode {
         $out->set($c, $i, 1.0);
     }
     return $out;
+}
+
+sub t_standardize {
+    my ($X, %opts) = @_;
+    my $eps = defined($opts{eps}) ? $opts{eps} : 1e-8;
+    my ($mean, $denom);
+    if (ref($X) && eval { $X->isa('PDL') }) {
+        (undef, $mean, $denom) = standard_scale($X, %opts);
+    } else {
+        my %h = (defined $X ? ($X, %opts) : %opts);
+        croak 't_standardize requires a training ndarray or mean => ..., std => ...'
+            unless defined $h{mean} && defined $h{std};
+        $mean  = PDL->topdl($h{mean});
+        $denom = PDL->topdl($h{std})->copy;
+        $denom->where($denom <= $eps) .= 1.0;
+    }
+    return PDL::Transform::t_linear(pre => -$mean, scale => 1.0 / $denom);
+}
+
+sub t_minmax {
+    my ($X, %opts) = @_;
+    my ($min, $max);
+    if (ref($X) && eval { $X->isa('PDL') }) {
+        (undef, $min, $max) = minmax_scale($X, %opts);
+    } else {
+        my %h = (defined $X ? ($X, %opts) : %opts);
+        croak 't_minmax requires a training ndarray or min => ..., max => ...'
+            unless defined $h{min} && defined $h{max};
+        $min = PDL->topdl($h{min});
+        $max = PDL->topdl($h{max});
+    }
+    my $range = $max - $min;
+    $range->where($range == 0) .= 1.0;
+    return PDL::Transform::t_linear(pre => -$min, scale => 1.0 / $range);
+}
+
+sub t_l2norm {
+    my (%opts) = @_;
+    my $eps = defined($opts{eps}) ? $opts{eps} : 1e-12;
+    my $me  = PDL::Transform::new('PDL::Transform');
+    $me->{name}   = 'L2 normalize';
+    $me->{params} = { eps => $eps };
+    $me->{func}   = sub {
+        my ($in, $opt) = @_;
+        return l2_normalize($in, eps => $opt->{eps});
+    };
+    $me->{inv} = undef;
+    return $me;
+}
+
+sub t_onehot {
+    my ($num_classes) = @_;
+    my $me = PDL::Transform::new('PDL::Transform');
+    $me->{name}   = 'One-hot encode';
+    $me->{params} = { num_classes => $num_classes };
+    $me->{func}   = sub {
+        my ($in, $opt) = @_;
+        return one_hot_encode($in, $opt->{num_classes});
+    };
+    $me->{inv} = undef;
+    return $me;
 }
 
 1;
