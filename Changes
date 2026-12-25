@@ -1,6 +1,7 @@
 Revision history for PDL-ML-Preprocess
 
 {{$NEXT}}
+    - Fix PDL::Demos::ML_Preprocess to call exported standard_scale/minmax_scale/train_test_split functions instead of nonexistent scaler classes.
     - Add PDL::Transform factory constructors (t_standardize, t_minmax, t_l2norm, t_onehot) with t/02-transforms.t coverage.
 
 0.016  2026-12-24
