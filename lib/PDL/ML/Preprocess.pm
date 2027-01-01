@@ -238,6 +238,62 @@ Operates on real numeric PDL ndarrays (promoted to floating-point C<float> or
 C<double> for scaling and normalization). Complex ndarrays are not supported
 for feature scaling or min-max normalization.
 
+=head1 FUNCTIONS AND METHODS
+
+=head2 train_test_split
+
+=for ref
+
+C<train_test_split> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 standard_scale
+
+=for ref
+
+C<standard_scale> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 minmax_scale
+
+=for ref
+
+C<minmax_scale> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 l2_normalize
+
+=for ref
+
+C<l2_normalize> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 one_hot_encode
+
+=for ref
+
+C<one_hot_encode> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 t_standardize
+
+=for ref
+
+C<t_standardize> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 t_minmax
+
+=for ref
+
+C<t_minmax> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 t_l2norm
+
+=for ref
+
+C<t_l2norm> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
+=head2 t_onehot
+
+=for ref
+
+C<t_onehot> in L<PDL::ML::Preprocess> (Machine learning preprocessing utilities for PDL ndarrays).
+
 =head1 AUTHOR
 
 C.J. Collier E<lt>cjac@google.comE<gt>

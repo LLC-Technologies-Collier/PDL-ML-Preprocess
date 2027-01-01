@@ -57,3 +57,21 @@ l2_normalize, one_hot_encode, and t_standardize/t_minmax transforms.
 sub demo { @demo }
 
 1;
+
+=pod
+
+=head1 FUNCTIONS AND METHODS
+
+=head2 info
+
+=for ref
+
+C<info> in L<PDL::Demos::ML_Preprocess> (PDL::Demos::ML_Preprocess public interface).
+
+=head2 demo
+
+=for ref
+
+C<demo> in L<PDL::Demos::ML_Preprocess> (PDL::Demos::ML_Preprocess public interface).
+
+=cut
