@@ -238,7 +238,7 @@ Operates on real numeric PDL ndarrays (promoted to floating-point C<float> or
 C<double> for scaling and normalization). Complex ndarrays are not supported
 for feature scaling or min-max normalization.
 
-=head1 FUNCTIONS AND METHODS
+=head1 FUNCTIONS
 
 =head2 train_test_split
 

@@ -60,7 +60,7 @@ sub demo { @demo }
 
 =pod
 
-=head1 FUNCTIONS AND METHODS
+=head1 FUNCTIONS
 
 =head2 info
 
